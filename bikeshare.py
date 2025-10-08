@@ -20,11 +20,26 @@ import numpy as np
 CITY_DATA = { 'chicago': 'chicago.csv',
               'new york city': 'new_york_city.csv',
               'washington': 'washington.csv' }
+<<<<<<< HEAD
 cities = ['chicago', 'new york city', 'washington']
 months = ['january', 'february', 'march','april', 'may', 'june',
           'july', 'august', 'september','october', 'november', 'december','all']
 dayofweek = ['monday', 'tuesday', 'wednesday', 
     'thursday', 'friday', 'saturday', 'sunday','all']
+||||||| daa6afa
+=======
+cities = ['chicago', 'new york city', 'washington']
+months = ['january', 'february', 'march','april', 'may', 'june',
+          'july', 'august', 'september','october', 'november', 'december','all']
+dayofweek = ['monday', 'tuesday', 'wednesday', 
+    'thursday', 'friday', 'saturday', 'sunday','all']
+
+# Map month numbers (1-12) to month names for display
+MONTHS_NUM_TO_NAME = [
+    '', 'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december'
+]
+>>>>>>> refactoring
 
 def get_filters():
     """Prompt the user for filters (city, month, day).
@@ -109,15 +124,35 @@ def time_stats(df):
     print('\nCalculating The Most Frequent Times of Travel...\n')
     start_time = time.time()
 
+<<<<<<< HEAD
     # TO DO: display the most common month
     print(f"The most common month: {months[df['month'].mode()[0]]}")
+||||||| daa6afa
+    # display the most common month
+=======
+    # TO DO: display the most common month (map number -> name without off-by-one)
+    most_common_month_num = int(df['month'].mode()[0])
+    print(f"The most common month: {MONTHS_NUM_TO_NAME[most_common_month_num]}")
+>>>>>>> refactoring
 
     # TO DO: display the most common day of week
     print(f"The most common day of week: {df['day_of_week'].mode()[0]}")
 
+<<<<<<< HEAD
     # TO DO: display the most common start hour
     df['start_hour'] = df['Start Time'].dt.hour
     print(f"The most common start hour: {df['start_hour'].mode()[0]}")
+||||||| daa6afa
+    # display the most common day of week
+
+
+    # display the most common start hour
+
+=======
+    # TO DO: display the most common start hour (avoid mutating df)
+    start_hour_series = df['Start Time'].dt.hour
+    print(f"The most common start hour: {int(start_hour_series.mode()[0])}")
+>>>>>>> refactoring
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
@@ -139,9 +174,9 @@ def station_stats(df):
     # TO DO: display most commonly used end station
     print(f"Most commonly used end station: {df['End Station'].mode()[0]}")
 
-    # TO DO: display most frequent combination of start station and end station trip
-    df['Combination trip'] = df['Start Station']+' - '+df['End Station']
-    print(f"Most frequent combination of start station and end station trip: \n {df['Combination trip'].mode()[0]}")
+    # TO DO: display most frequent combination of start station and end station trip (avoid mutating df)
+    combination_trip = (df['Start Station'] + ' - ' + df['End Station']).mode()[0]
+    print(f"Most frequent combination of start station and end station trip: \n {combination_trip}")
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
