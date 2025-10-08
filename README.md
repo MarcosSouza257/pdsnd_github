@@ -1,17 +1,22 @@
->**Note**: Please **fork** the current Udacity repository so that you will have a **remote** repository in **your** Github account. Clone the remote repository to your local machine. Later, as a part of the project "Post your Work on Github", you will push your proposed changes to the remote repository in your Github account.
+## Bikeshare Data Exploration
 
 ### Date created
-Include the date you created this project and README file.
+October 8, 2025
 
 ### Project Title
-Replace the Project Title
+Bikeshare Data Exploration
 
 ### Description
-Describe what your project is about and what it does
+Simple project to explore bike-sharing data from three U.S. cities using the `bikeshare.py` script. The program prompts for interactive inputs (e.g., city and filters) and displays statistics computed from the datasets.
 
 ### Files used
-Include the files used
+- `bikeshare.py`
+- `chicago.csv`
+- `new_york_city.csv`
+- `washington.csv`
+- `README.md`
 
 ### Credits
-It's important to give proper credit. Add links to any repo that inspired you or blogposts you consulted.
+This project is part of Udacity's [Programming for Data Science with Python Nanodegree Program](https://www.udacity.com/enrollment/nd104).
+
 
