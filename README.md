@@ -16,6 +16,24 @@ Simple project to explore bike-sharing data from three U.S. cities using the `bi
 - `washington.csv`
 - `README.md`
 
+### Installation / Setup
+Recommended: Python 3.8+.
+
+Install dependencies (optional):
+```bash
+pip install pandas numpy
+```
+
+### Usage examples
+Run the script from the project folder and follow the prompts:
+```bash
+python bikeshare.py
+```
+Example inputs:
+- City: `chicago`
+- Month: `march` (or `all`)
+- Day: `friday` (or `all`)
+
 ### Credits
 This project is part of Udacity's [Programming for Data Science with Python Nanodegree Program](https://www.udacity.com/enrollment/nd104).
 
